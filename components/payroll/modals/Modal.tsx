@@ -15,9 +15,9 @@ type ModalProps = {
 };
 
 const ACCENTS: Record<NonNullable<ModalProps["accent"]>, string> = {
-  bloom: "border-line",
-  lemon: "border-line",
-  white: "border-line",
+  bloom: "border-bloom",
+  lemon: "border-lemon",
+  white: "border-white",
 };
 
 // ล็อกการเลื่อน body แบบนับจำนวน modal ที่เปิดอยู่
@@ -74,7 +74,7 @@ export default function Modal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-ink-deep/35 p-3 backdrop-blur-sm sm:p-4"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-3 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       onMouseDown={(event) => {
@@ -82,9 +82,9 @@ export default function Modal({
       }}
     >
       <div
-        className={`animate-modal-in max-h-[90dvh] w-full ${maxWidth} space-y-4 overflow-y-auto overscroll-contain rounded-2xl border bg-white p-4 shadow-2xl sm:rounded-3xl sm:p-6 ${ACCENTS[accent]}`}
+        className={`animate-modal-in max-h-[90dvh] w-full ${maxWidth} space-y-4 overflow-y-auto overscroll-contain rounded-3xl border-4 bg-white p-4 shadow-2xl sm:p-6 ${ACCENTS[accent]}`}
       >
-        <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="flex items-center justify-between border-b border-bloom/40 pb-3">
           <h3 className="flex min-w-0 flex-1 items-center gap-2 text-lg font-bold text-ink-deep sm:text-xl">
             {icon}
             {title}
@@ -92,7 +92,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-lg p-1 text-muted transition hover:text-ink-deep"
+            className="shrink-0 rounded-lg p-1 text-slate-400 transition hover:text-slate-600"
             aria-label="ปิดหน้าต่าง"
           >
             <Icon name="x" className="h-6 w-6" />

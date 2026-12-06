@@ -128,8 +128,8 @@ export default function EmployeeModal({
           </Field>
         </div>
 
-        <div className="space-y-3 rounded-2xl border border-line bg-bloom/30 p-3 sm:p-4">
-          <span className="block border-b border-line pb-2 text-xs font-bold text-ink-deep sm:text-sm">
+        <div className="space-y-3 rounded-2xl border-2 border-bloom/50 bg-bloom/20 p-3 sm:p-4">
+          <span className="block border-b border-bloom pb-2 text-xs font-bold text-ink-deep sm:text-sm">
             <span className="inline-flex items-center gap-1">
               <Icon name="coins" className="h-4 w-4 text-rose" />
               กำหนดอัตราค่าแรงปกติ (บาท/วัน)
@@ -144,7 +144,7 @@ export default function EmployeeModal({
                 min="0"
                 value={bkkDaily}
                 onChange={(event) => setBkkDaily(event.target.value)}
-                className="w-full rounded-xl border border-line bg-white p-2.5 text-base font-bold outline-none sm:text-sm"
+                className="w-full rounded-xl border border-bloom bg-white p-2.5 text-xs font-bold outline-none sm:text-sm"
                 required
               />
             </Field>
@@ -155,7 +155,7 @@ export default function EmployeeModal({
                 min="0"
                 value={upcountryDaily}
                 onChange={(event) => setUpcountryDaily(event.target.value)}
-                className="w-full rounded-xl border border-line bg-white p-2.5 text-base font-bold outline-none sm:text-sm"
+                className="w-full rounded-xl border border-bloom bg-white p-2.5 text-xs font-bold outline-none sm:text-sm"
                 required
               />
             </Field>
@@ -163,7 +163,7 @@ export default function EmployeeModal({
         </div>
 
         {error && (
-          <p className="rounded-xl bg-[#fdeceb] px-3 py-2 text-xs font-semibold text-[#a94f46]">
+          <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
             {error}
           </p>
         )}

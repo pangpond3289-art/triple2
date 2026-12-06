@@ -83,7 +83,7 @@ export default function AdvanceHistoryModal({
       maxWidth="max-w-2xl"
       onClose={onClose}
       footer={
-        <div className="flex justify-end border-t border-line pt-3">
+        <div className="flex justify-end border-t border-bloom/40 pt-3">
           <button
             type="button"
             onClick={onClose}
@@ -94,12 +94,12 @@ export default function AdvanceHistoryModal({
         </div>
       }
     >
-      <p className="text-xs font-semibold text-muted">
+      <p className="text-xs font-semibold text-rose-deep">
         งวด: {periodLabel}
       </p>
 
       {sorted.length === 0 ? (
-        <div className="rounded-2xl border border-line bg-cream/60 p-6 text-center text-xs font-medium text-muted sm:p-8 sm:text-sm">
+        <div className="rounded-2xl border border-bloom/50 bg-cream p-6 text-center text-xs font-medium text-rose-deep sm:p-8 sm:text-sm">
           ไม่มีประวัติการเบิกเงินล่วงหน้าในงวดนี้
         </div>
       ) : (
@@ -109,7 +109,7 @@ export default function AdvanceHistoryModal({
             {groups.map((group) => (
               <div key={group.key}>
                 {showGroups && (
-                  <div className="mb-1.5 flex items-center justify-between gap-2 px-1 text-[11px] font-bold text-muted">
+                  <div className="mb-1.5 flex items-center justify-between gap-2 px-1 text-[11px] font-bold leading-snug text-rose-deep">
                     <span className="truncate">{group.label}</span>
                     <span className="shrink-0">
                       {formatCurrency(group.total)}
@@ -117,7 +117,7 @@ export default function AdvanceHistoryModal({
                   </div>
                 )}
 
-                <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+                <div className="divide-y divide-bloom/30 overflow-hidden rounded-2xl border-2 border-bloom/50 bg-white">
                   {group.items.map((advance) => (
                     <button
                       key={advance.id}
@@ -127,10 +127,10 @@ export default function AdvanceHistoryModal({
                       className="flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition active:bg-cream"
                     >
                       <span className="min-w-0">
-                        <span className="block text-sm font-bold leading-tight text-ink-deep">
+                        <span className="block text-sm font-bold leading-snug text-ink-deep">
                           เบิกเงินล่วงหน้า
                         </span>
-                        <span className="mt-0.5 block text-[11px] font-medium text-muted">
+                        <span className="mt-1 block text-[11px] font-medium leading-snug text-muted">
                           {formatDateShortTh(advance.date)}
                         </span>
                       </span>
@@ -163,14 +163,14 @@ export default function AdvanceHistoryModal({
           </div>
 
           {/* เดสก์ท็อป: ตารางเดิม */}
-          <div className="hidden overflow-x-auto rounded-2xl border border-line shadow-sm sm:block">
+          <div className="hidden overflow-x-auto rounded-2xl border-2 border-bloom/50 shadow-sm sm:block">
             <table className="w-full min-w-[420px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-line bg-bloom/60 text-xs font-bold text-ink-deep sm:text-sm">
-                  <th className="whitespace-nowrap border-r border-line p-3 text-center">
+                <tr className="bg-bloom text-xs font-bold text-ink-deep sm:text-sm">
+                  <th className="whitespace-nowrap border-r border-bloom-deep p-3 text-center">
                     วันที่เบิก
                   </th>
-                  <th className="whitespace-nowrap border-r border-line p-3 text-right">
+                  <th className="whitespace-nowrap border-r border-bloom-deep p-3 text-right">
                     จำนวนเงิน
                   </th>
                   <th className="p-3">รายละเอียด</th>
@@ -179,19 +179,19 @@ export default function AdvanceHistoryModal({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line text-xs font-medium sm:text-sm">
+              <tbody className="divide-y divide-bloom/30 text-xs font-medium sm:text-sm">
                 {sorted.map((advance) => (
                   <tr
                     key={advance.id}
-                    className="bg-white text-ink-deep transition hover:bg-cream/60"
+                    className="bg-white text-ink-deep transition hover:bg-bloom/10"
                   >
                     <td className="whitespace-nowrap p-3 text-center font-bold">
                       {formatDateTh(advance.date)}
                     </td>
-                    <td className="whitespace-nowrap p-3 text-right font-extrabold text-expense">
+                    <td className="whitespace-nowrap p-3 text-right font-extrabold text-rose-dark">
                       {formatCurrency(advance.amount)}
                     </td>
-                    <td className="break-words p-3 text-muted">
+                    <td className="break-words p-3 text-slate-600">
                       {advance.note || "-"}
                     </td>
                     <td className="whitespace-nowrap p-3 text-center">
@@ -209,9 +209,9 @@ export default function AdvanceHistoryModal({
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-line bg-cream/80 text-xs font-extrabold text-ink-deep sm:text-sm">
+                <tr className="border-t-2 border-bloom bg-cream text-xs font-extrabold text-ink-deep sm:text-sm">
                   <td className="p-3 text-center">รวมการเบิกงวดนี้</td>
-                  <td className="whitespace-nowrap p-3 text-right text-sm text-expense sm:text-base">
+                  <td className="whitespace-nowrap p-3 text-right text-sm text-rose-dark sm:text-base">
                     {formatCurrency(total)}
                   </td>
                   <td colSpan={2} />

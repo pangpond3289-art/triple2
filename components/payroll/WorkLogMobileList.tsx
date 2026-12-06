@@ -47,17 +47,17 @@ export default function WorkLogMobileList({ logs, onEdit }: Props) {
             type="button"
             onClick={() => onEdit(log)}
             aria-label={`แก้ไขรายการวันที่ ${log.date}`}
-            className="grid w-full grid-cols-[72px_minmax(0,1fr)_auto_16px] items-center gap-x-2.5 px-3.5 py-3 text-left transition active:bg-cream"
+            className="flex w-full items-center gap-x-2 px-3.5 py-3 text-left transition active:bg-cream"
           >
-            <span className="text-xs font-extrabold leading-tight text-ink-deep">
+            <span className="w-16 shrink-0 text-xs font-extrabold leading-snug text-ink-deep">
               {formatDateShortTh(log.date)}
             </span>
 
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-bold leading-tight text-ink-deep">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-bold leading-snug text-ink-deep">
                 {log.site || "ค่าแรงปกติ"}
               </span>
-              <span className="mt-1 flex min-w-0 items-center gap-1 text-[11px] font-medium leading-tight text-muted">
+              <span className="mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[11px] font-medium leading-snug text-muted">
                 <span
                   className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${getWorkTypeDot(
                     log,
@@ -65,21 +65,21 @@ export default function WorkLogMobileList({ logs, onEdit }: Props) {
                 />
                 <span className="shrink-0">{getWorkTypeLabel(log)}</span>
                 {otLabel && (
-                  <>
+                  <span className="inline-flex min-w-0 items-center gap-x-1">
                     <span className="shrink-0">·</span>
-                    <span className="truncate">{otLabel}</span>
-                  </>
+                    <span className="min-w-0 break-words">{otLabel}</span>
+                  </span>
                 )}
               </span>
             </span>
 
-            <span className="whitespace-nowrap text-sm font-extrabold text-ink-deep">
+            <span className="shrink-0 whitespace-nowrap text-sm font-extrabold text-ink-deep">
               {formatCurrency(dayTotal)}
             </span>
 
             <Icon
               name="chevron-right"
-              className="h-4 w-4 text-muted/70"
+              className="h-4 w-4 shrink-0 text-muted/70"
             />
           </button>
         );

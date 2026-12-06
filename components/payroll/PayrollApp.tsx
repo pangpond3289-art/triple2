@@ -449,7 +449,7 @@ export default function PayrollApp() {
             <div className="h-64 animate-pulse rounded-2xl bg-white shadow-sm sm:rounded-3xl" />
           </div>
         ) : loadError && !data ? (
-          <div className="rounded-2xl border border-line bg-white p-6 text-center shadow-sm sm:rounded-3xl sm:p-8">
+          <div className="rounded-2xl border-2 border-rose/40 bg-white p-6 text-center shadow-sm sm:rounded-3xl sm:p-8">
             <Icon
               name="alert-circle"
               className="mx-auto h-9 w-9 text-rose"
@@ -466,7 +466,7 @@ export default function PayrollApp() {
             </button>
           </div>
         ) : visibleEmployees.length === 0 ? (
-          <div className="rounded-2xl border border-line bg-white p-6 text-center text-sm font-bold text-ink-deep shadow-sm sm:rounded-3xl sm:p-8 sm:text-base">
+          <div className="rounded-2xl border-2 border-bloom bg-white p-6 text-center text-sm font-bold text-ink-deep shadow-sm sm:rounded-3xl sm:p-8 sm:text-base">
             {employees.length === 0
               ? "ไม่พบข้อมูลพนักงานในระบบ (กรุณากด \"เพิ่มพนักงาน\" เพื่อเริ่มต้น)"
               : "ไม่พบข้อมูลพนักงานที่เลือก"}

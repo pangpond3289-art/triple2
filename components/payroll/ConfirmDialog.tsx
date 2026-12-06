@@ -32,7 +32,7 @@ export default function ConfirmDialog({
       maxWidth="max-w-md"
       onClose={busy ? () => undefined : onCancel}
       footer={
-        <div className="flex justify-end gap-2 border-t border-line pt-3">
+        <div className="flex justify-end gap-2 border-t border-bloom/40 pt-3">
           <button
             type="button"
             onClick={onCancel}

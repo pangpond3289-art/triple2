@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* โทนสะอาด: ครีมอุ่น + เขียวเสจ + ไฮไลต์มะนาวอ่อน */
-  --color-bloom: #e9f0e4;
-  --color-bloom-deep: #d8e4d0;
-  --color-lemon: #eef6cf;
-  --color-lemon-deep: #e3f0b4;
-  --color-cream: #f6f5f0;
-  --color-ink: #3a3f39;
-  --color-ink-deep: #232722;
-  --color-rose: #6f9b75;
-  --color-rose-deep: #4e7154;
-  --color-rose-dark: #3d5a43;
-  --color-line: #e9e6de;
-  --color-muted: #878d85;
-  --color-income: #4f8a62;
-  --color-expense: #c96b60;
+  --color-bloom: #ffd1d5;
+  --color-bloom-deep: #f7c1c6;
+  --color-lemon: #faffc7;
+  --color-lemon-deep: #f5fbaf;
+  --color-cream: #fcfbfa;
+  --color-ink: #38282e;
+  --color-ink-deep: #4a232c;
+  --color-rose: #e0687d;
+  --color-rose-deep: #8f3244;
+  --color-rose-dark: #a32239;
+  /* token เสริมสำหรับรายการบนมือถือ (อิงสีเดิมของธีมชมพู–มะนาว) */
+  --color-line: #f7c1c6;
+  --color-muted: #70424c;
+  --color-income: #059669;
+  --color-expense: #a32239;
   --font-sans: var(--font-kanit), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -34,11 +34,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f2f0ea;
+  background: #fdf2f4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8e4d0;
+  background: #ffd1d5;
   border-radius: 4px;
 }
 

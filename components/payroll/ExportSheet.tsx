@@ -23,18 +23,17 @@ type Props = {
 };
 
 const COLORS = {
-  bloom: "#e9f0e4",
-  bloomDeep: "#d8e4d0",
-  lemon: "#eef6cf",
-  cream: "#f6f5f0",
-  ink: "#3a3f39",
-  inkDeep: "#232722",
-  rose: "#6f9b75",
-  roseDeep: "#4e7154",
-  roseDark: "#3d5a43",
-  line: "#e3dfd5",
-  muted: "#7d837b",
-  expense: "#c96b60",
+  bloom: "#ffd1d5",
+  bloomDeep: "#f7c1c6",
+  lemon: "#faffc7",
+  cream: "#fcfbfa",
+  ink: "#38282e",
+  inkDeep: "#4a232c",
+  rose: "#e0687d",
+  roseDeep: "#8f3244",
+  roseDark: "#a32239",
+  line: "#f7c1c6",
+  muted: "#70424c",
 };
 
 const th: CSSProperties = {
@@ -79,7 +78,7 @@ export default function ExportSheet({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "flex-start",
-          borderBottom: `2px solid ${COLORS.bloom}`,
+          borderBottom: `3px solid ${COLORS.bloom}`,
           paddingBottom: 16,
           marginBottom: 20,
         }}
@@ -125,7 +124,7 @@ export default function ExportSheet({
             style={{
               display: "inline-block",
               backgroundColor: COLORS.lemon,
-              border: "1px solid #dfe8b5",
+              border: "2px solid #e2e88a",
               borderRadius: 12,
               padding: "8px 14px",
               fontSize: 14,
@@ -190,7 +189,7 @@ export default function ExportSheet({
                 <td style={td}>
                   {isHalf ? formatCurrency(log.normalAmount) : "-"}
                 </td>
-                <td style={{ ...td, color: "#6f7427" }}>
+                <td style={{ ...td, color: "#786402" }}>
                   {log.otAmount > 0
                     ? formatCurrency(log.otAmount)
                     : "-"}
@@ -222,7 +221,7 @@ export default function ExportSheet({
             <td
               style={{
                 ...td,
-                backgroundColor: COLORS.lemon,
+                backgroundColor: COLORS.bloom,
                 fontSize: 14,
               }}
             >
@@ -237,7 +236,7 @@ export default function ExportSheet({
         <div
           style={{
             flex: 1,
-            border: `1px solid ${COLORS.line}`,
+            border: `2px solid ${COLORS.bloom}`,
             borderRadius: 14,
             padding: 14,
             backgroundColor: "#ffffff",
@@ -260,7 +259,7 @@ export default function ExportSheet({
         <div
           style={{
             flex: 1,
-            border: `1px solid ${COLORS.line}`,
+            border: `2px solid ${COLORS.bloom}`,
             borderRadius: 14,
             padding: 14,
             backgroundColor: "#ffffff",
@@ -279,7 +278,7 @@ export default function ExportSheet({
             style={{
               fontSize: 20,
               fontWeight: 800,
-              color: COLORS.expense,
+              color: COLORS.roseDark,
             }}
           >
             {formatCurrency(summary.totalAdvance)}
@@ -289,7 +288,7 @@ export default function ExportSheet({
         <div
           style={{
             flex: 1,
-            border: `1px solid #dfe8b5`,
+            border: `2px solid ${COLORS.lemon}`,
             borderRadius: 14,
             padding: 14,
             backgroundColor: COLORS.lemon,
@@ -299,7 +298,7 @@ export default function ExportSheet({
             style={{
               fontSize: 12,
               fontWeight: 700,
-              color: "#4f5524",
+              color: "#574803",
             }}
           >
             สุทธิต้องจ่ายจริง
@@ -314,7 +313,7 @@ export default function ExportSheet({
         style={{
           marginTop: 18,
           fontSize: 10,
-          color: COLORS.muted,
+          color: "#9a7b84",
           textAlign: "center",
         }}
       >
