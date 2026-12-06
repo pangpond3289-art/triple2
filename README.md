@@ -139,8 +139,7 @@ const [rows] = await getPool().query("SELECT * FROM employees");
 
 > **Deploy บน Vercel:** Vercel มองไม่เห็น MySQL บน `localhost` ของเครื่องคุณ
 > ต้องใช้ MySQL ที่เข้าถึงจากอินเทอร์เน็ตได้ (managed MySQL หรือ VPS)
-> และตั้งค่า env ชุดเดียวกันใน Vercel Project → Settings → Environment Variables
-> พร้อม `DB_SSL=true` หากผู้ให้บริการบังคับ TLS
+> ดูขั้นตอนทั้งหมดที่หัวข้อ [Deploy บน Vercel](#deploy-บน-vercel) ด้านล่าง
 
 ## หน้าจอการใช้งาน (Phase 3 UI)
 
@@ -192,8 +191,120 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy บน Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+แอปนี้ใช้ MySQL ภายนอก Vercel จึงต้องมี **MySQL บน cloud** ก่อน deploy
+(ฐานข้อมูลบน `127.0.0.1` ของเครื่องคุณ Vercel เชื่อมต่อไม่ได้)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### ตัวเลือกฐานข้อมูล cloud
+
+| ผู้ให้บริการ | ค่าใช้จ่าย | จุดเด่น | ข้อควรรู้ |
+|---|---|---|---|
+| **TiDB Cloud Starter** (แนะนำ) | ฟรี 5 GiB + 50M RU/เดือน | MySQL-compatible, มี region Singapore, scale to zero | ไม่มี SLA สำหรับ free tier, ต้องเปิด TLS |
+| Railway MySQL | เครดิตฟรี $5/เดือน | ตั้งง่าย เป็น MySQL 8 จริง | service sleep เมื่อไม่มีคนใช้, อาจมี cold start |
+| Aiven MySQL | $5/เดือน (Developer) | managed, มี backup | ไม่มี free tier สำหรับ MySQL |
+
+> หมายเหตุ: Vercel **Hobby** อนุญาตให้ใช้ส่วนตัว/ไม่ใช่เชิงพาณิชย์เท่านั้น
+> ถ้าระบบนี้ใช้งานจริงในธุรกิจ ควรอัปเกรดเป็น Vercel **Pro**
+
+### 1) สร้างฐานข้อมูล cloud
+
+**TiDB Cloud Starter**
+
+1. สมัคร/ล็อกอินที่ <https://tidbcloud.com> → Create Cluster → **Starter**
+2. เลือก region **Singapore (ap-southeast-1)** เพื่อให้ใกล้ Vercel `sin1` และผู้ใช้ในไทย
+3. สร้างเสร็จ กด **Connect** แล้วจดค่า:
+   - Host (`gateway01.ap-southeast-1.prod.aws.tidbcloud.com`)
+   - Port (`4000`)
+   - User (`xxxxxxxx.root`)
+   - Password
+   - Database (`triple2` — สร้างใหม่ได้จาก SQL editor)
+
+**Railway MySQL**
+
+1. <https://railway.com> → New Project → Deploy MySQL
+2. เปิด service → Variables/Connect → จด `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLDATABASE`
+3. เปิด Public Networking ถ้าจะเชื่อมจาก Vercel
+
+### 2) สร้างตารางและนำเข้าข้อมูล
+
+รัน `db/schema.sql` กับฐานข้อมูล cloud (สร้าง database `triple2` ให้อัตโนมัติ):
+
+```bash
+mysql -h <HOST> -P <PORT> -u <USER> -p < db/schema.sql
+```
+
+ถ้าต้องการย้ายข้อมูลจริงจากเครื่องLocal (XAMPP) ขึ้น cloud:
+
+```powershell
+# 1) dump ข้อมูลจากเครื่องนี้ (ไม่รวม CREATE DATABASE เพื่อ import เข้า DB ปลายทาง)
+C:\xampp\mysql\bin\mysqldump.exe -h 127.0.0.1 -u root --single-transaction `
+  --default-character-set=utf8mb4 --no-tablespaces triple2 > triple2-data.sql
+
+# 2) import เข้า cloud
+C:\xampp\mysql\bin\mysql.exe -h <HOST> -P <PORT> -u <USER> -p triple2 < triple2-data.sql
+```
+
+หรือจะเริ่มจากข้อมูลตัวอย่าง `db/seed.sql` แทนก็ได้ (อย่ารัน `seed.sql` ทับข้อมูลจริง)
+
+### 3) ตั้งค่า Environment Variables บน Vercel
+
+ตั้งค่าชุดเดียวกับ `.env.local` แต่เปลี่ยนเป็นค่าของ cloud:
+
+```bash
+DB_HOST=<cloud host>
+DB_PORT=4000                 # TiDB; Railway ใช้ค่าจาก MYSQLPORT
+DB_USER=<cloud user>
+DB_PASSWORD=<cloud password>
+DB_NAME=triple2
+DB_POOL_LIMIT=2              # serverless ควรใช้ pool เล็ก
+DB_SSL=true                  # TiDB/PlanetScale; Railway ใช้ require
+```
+
+ผ่าน CLI (ต้อง login ก่อน):
+
+```bash
+vercel login
+vercel link
+vercel env add DB_HOST production
+vercel env add DB_PORT production
+vercel env add DB_USER production
+vercel env add DB_PASSWORD production
+vercel env add DB_NAME production
+vercel env add DB_POOL_LIMIT production
+vercel env add DB_SSL production
+```
+
+หรือตั้งผ่าน Dashboard: **Project → Settings → Environment Variables**
+(ใส่ทั้ง Production / Preview ตามต้องการ)
+
+### 4) Deploy
+
+**ทาง CLI**
+
+```bash
+vercel --prod
+```
+
+**ทาง Git (auto-deploy)**
+
+1. <https://vercel.com/new> → Import Git Repository → เลือก `pangpond3289-art/triple2`
+2. ใส่ env ตามข้อ 3 → Deploy
+3. หลังจากนี้ทุกครั้งที่ `git push` Vercel จะ deploy ให้อัตโนมัติ
+
+ไฟล์ `vercel.json` ตั้ง region เป็น `sin1` (Singapore) ไว้แล้ว
+ถ้าเปลี่ยน region ของฐานข้อมูล ควรแก้ค่านี้ให้ตรงกัน
+
+### ตรวจสอบหลัง deploy
+
+- เปิด `https://<project>.vercel.app` แล้วเพิ่ม/แก้ข้อมูลทดสอบ 1 รายการ
+- เปิด `https://<project>.vercel.app/api/payroll` ต้องได้ JSON `{ success: true, data: ... }`
+- ถ้าได้ `503` ให้ตรวจ `DB_HOST`, `DB_PORT`, `DB_SSL` และ Public Networking ของ DB
+
+### ข้อควรระวัง
+
+- `.env.local` ถูก `.gitignore` ไว้ ไม่ถูก push ขึ้น GitHub — ต้องตั้ง env บน Vercel แยก
+- รหัสผ่านที่มีอักขระพิเศษ (`@`, `#`, `:`) ควรใส่ใน Dashboard หรือ `vercel env add` แบบ interactive
+- Free tier มักไม่มี backup อัตโนมัติ ควร export ข้อมูลเป็นระยะ
+- หลังเปลี่ยน schema ต้องรัน migration กับฐานข้อมูล cloud ด้วย ไม่ใช่แค่เครื่อง local
+

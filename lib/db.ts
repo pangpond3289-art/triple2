@@ -10,6 +10,32 @@ const globalForDb = globalThis as typeof globalThis & {
 
 const REQUIRED_ENV = ["DB_HOST", "DB_USER", "DB_PASSWORD", "DB_NAME"] as const;
 
+/**
+ * รองรับผู้ให้บริการ managed MySQL หลายแบบ:
+ * - false / disabled          → ไม่ใช้ TLS (เครื่อง local)
+ * - true / verify             → TLS + ตรวจใบรับรอง (TiDB Cloud, PlanetScale)
+ * - require / no-verify       → TLS แต่ไม่ตรวจใบรับรอง (Railway และบางเจ้า)
+ */
+function resolveSsl() {
+  const mode = (process.env.DB_SSL ?? "false").trim().toLowerCase();
+
+  if (mode === "" || mode === "false" || mode === "off" || mode === "disabled") {
+    return undefined;
+  }
+
+  if (mode === "true" || mode === "verify" || mode === "verify-full") {
+    return { rejectUnauthorized: true };
+  }
+
+  if (mode === "require" || mode === "required" || mode === "no-verify") {
+    return { rejectUnauthorized: false };
+  }
+
+  throw new Error(
+    `Invalid DB_SSL value "${process.env.DB_SSL}". Use false, true (verify), or require (TLS without certificate verification).`,
+  );
+}
+
 function createPool(): Pool {
   for (const key of REQUIRED_ENV) {
     if (process.env[key] === undefined) {
@@ -39,10 +65,7 @@ function createPool(): Pool {
     // คืน DECIMAL เป็น number
     decimalNumbers: true,
 
-    ssl:
-      process.env.DB_SSL === "true"
-        ? { rejectUnauthorized: true }
-        : undefined,
+    ssl: resolveSsl(),
   });
 }
 

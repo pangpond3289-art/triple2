@@ -38,6 +38,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# database dumps (อาจมีข้อมูลส่วนบุคคล)
+/db/backup/
+/*.sql
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
