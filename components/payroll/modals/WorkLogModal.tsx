@@ -246,7 +246,7 @@ export default function WorkLogModal({
         className="space-y-3.5"
       >
         {isEdit ? (
-          <div className="rounded-xl border-2 border-bloom/50 bg-cream px-3 py-2 text-sm font-bold text-ink-deep">
+          <div className="rounded-xl border border-line bg-cream/60 px-3 py-2 text-sm font-bold text-ink-deep">
             {selectedEmployee?.nickname ?? item?.empId}
           </div>
         ) : (
@@ -349,7 +349,7 @@ export default function WorkLogModal({
           </>
         ) : (
           <>
-            <div className="space-y-2 rounded-2xl border-2 border-bloom/60 bg-bloom/20 p-3 sm:p-4">
+            <div className="space-y-2 rounded-2xl border border-line bg-bloom/30 p-3 sm:p-4">
               <span className="block text-xs font-bold text-ink-deep sm:text-sm">
                 <span className="mr-1 inline-flex items-center gap-1">
                   <Icon name="briefcase" className="h-4 w-4 text-rose" />
@@ -362,7 +362,7 @@ export default function WorkLogModal({
                   onChange={(event) =>
                     setNormalMode(event.target.value as NormalMode)
                   }
-                  className="rounded-xl border border-bloom bg-white p-2.5 text-xs font-medium outline-none sm:text-sm"
+                  className="rounded-xl border border-line bg-white p-2.5 text-base font-medium outline-none sm:text-sm"
                 >
                   {NORMAL_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -378,15 +378,15 @@ export default function WorkLogModal({
                   onChange={(event) => setManualNormal(event.target.value)}
                   disabled={!isManualNormal}
                   placeholder="ระบุจำนวนเงิน (บาท)"
-                  className="rounded-xl border border-bloom bg-white p-2.5 text-xs font-bold outline-none disabled:opacity-50 sm:text-sm"
+                  className="rounded-xl border border-line bg-white p-2.5 text-base font-bold outline-none disabled:opacity-50 sm:text-sm"
                 />
               </div>
             </div>
 
-            <div className="space-y-3 rounded-2xl border-2 border-[#f3f8a0] bg-lemon/50 p-3 sm:p-4">
-              <span className="block text-xs font-bold text-[#574803] sm:text-sm">
+            <div className="space-y-3 rounded-2xl border border-lemon-deep/70 bg-lemon/40 p-3 sm:p-4">
+              <span className="block text-xs font-bold text-ink-deep sm:text-sm">
                 <span className="mr-1 inline-flex items-center gap-1">
-                  <Icon name="clock" className="h-4 w-4 text-[#b89500]" />
+                  <Icon name="clock" className="h-4 w-4 text-rose" />
                   ทำงาน OT
                 </span>
               </span>
@@ -396,7 +396,7 @@ export default function WorkLogModal({
                 onChange={(event) =>
                   setOtMode(event.target.value as OtMode)
                 }
-                className="w-full rounded-xl border border-[#e2e88a] bg-white p-2.5 text-xs font-medium outline-none sm:text-sm"
+                className="w-full rounded-xl border border-lemon-deep/70 bg-white p-2.5 text-base font-medium outline-none sm:text-sm"
               >
                 {OT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -416,7 +416,7 @@ export default function WorkLogModal({
                         value={otHours}
                         onChange={(event) => setOtHours(event.target.value)}
                         placeholder="0"
-                        className="w-full rounded-xl border border-[#e2e88a] bg-white p-2.5 pr-10 text-xs font-bold outline-none sm:text-sm"
+                        className="w-full rounded-xl border border-lemon-deep/70 bg-white p-2.5 pr-10 text-base font-bold outline-none sm:text-sm"
                       />
                       <span className="absolute right-3 top-2.5 text-xs font-semibold text-gray-500">
                         ชม.
@@ -433,7 +433,7 @@ export default function WorkLogModal({
                         value={otMinutes}
                         onChange={(event) => setOtMinutes(event.target.value)}
                         placeholder="0"
-                        className="w-full rounded-xl border border-[#e2e88a] bg-white p-2.5 pr-12 text-xs font-bold outline-none sm:text-sm"
+                        className="w-full rounded-xl border border-lemon-deep/70 bg-white p-2.5 pr-12 text-base font-bold outline-none sm:text-sm"
                       />
                       <span className="absolute right-3 top-2.5 text-xs font-semibold text-gray-500">
                         นาที
@@ -455,13 +455,13 @@ export default function WorkLogModal({
                     value={manualOt}
                     onChange={(event) => setManualOt(event.target.value)}
                     placeholder="ระบุค่า OT (บาท)"
-                    className="w-full rounded-xl border border-[#e2e88a] bg-white p-2.5 text-xs font-bold outline-none sm:text-sm"
+                    className="w-full rounded-xl border border-lemon-deep/70 bg-white p-2.5 text-base font-bold outline-none sm:text-sm"
                   />
                 </div>
               )}
             </div>
 
-            <div className="flex items-center justify-between rounded-2xl border-2 border-lemon bg-white p-3 shadow-sm sm:p-3.5">
+            <div className="flex items-center justify-between rounded-2xl border border-lemon-deep/70 bg-lemon/30 p-3 shadow-sm sm:p-3.5">
               <span className="text-xs font-bold text-ink-deep sm:text-sm">
                 รวมเงินรายการนี้:
               </span>
@@ -483,7 +483,7 @@ export default function WorkLogModal({
         </Field>
 
         {error && (
-          <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+          <p className="rounded-xl bg-[#fdeceb] px-3 py-2 text-xs font-semibold text-[#a94f46]">
             {error}
           </p>
         )}

@@ -96,7 +96,7 @@ export default function AdvanceModal({
     >
       <form onSubmit={handleSubmit} className="space-y-3.5">
         {isEdit ? (
-          <div className="rounded-xl border-2 border-bloom/50 bg-cream px-3 py-2 text-sm font-bold text-ink-deep">
+          <div className="rounded-xl border border-line bg-cream/60 px-3 py-2 text-sm font-bold text-ink-deep">
             {employee?.nickname ?? item?.empId}
           </div>
         ) : (
@@ -135,7 +135,7 @@ export default function AdvanceModal({
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
               placeholder="0.00"
-              className="w-full rounded-xl border-2 border-bloom bg-bloom/30 p-2.5 text-base font-extrabold text-ink-deep outline-none transition focus:border-rose sm:rounded-2xl sm:p-3 sm:text-lg"
+              className="w-full rounded-xl border border-line bg-lemon/30 p-2.5 text-base font-extrabold text-ink-deep outline-none transition focus:border-rose sm:rounded-2xl sm:p-3 sm:text-lg"
               required
             />
           </Field>
@@ -152,7 +152,7 @@ export default function AdvanceModal({
         </Field>
 
         {error && (
-          <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+          <p className="rounded-xl bg-[#fdeceb] px-3 py-2 text-xs font-semibold text-[#a94f46]">
             {error}
           </p>
         )}

@@ -7,15 +7,15 @@ import type { ToastMessage, ToastType } from "@/components/payroll/types";
 
 const STYLES: Record<ToastType, { className: string; icon: IconName }> = {
   success: {
-    className: "bg-emerald-600 text-white",
+    className: "bg-income text-white",
     icon: "check-circle",
   },
   error: {
-    className: "bg-rose-600 text-white",
+    className: "bg-expense text-white",
     icon: "alert-circle",
   },
   warning: {
-    className: "bg-amber-500 text-white",
+    className: "bg-[#b9822f] text-white",
     icon: "warning",
   },
 };

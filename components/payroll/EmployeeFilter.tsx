@@ -16,7 +16,7 @@ export default function EmployeeFilter({
   onChange,
 }: Props) {
   return (
-    <div className="flex flex-col items-stretch justify-between gap-2.5 rounded-2xl border-2 border-bloom/50 bg-white p-3.5 shadow-sm sm:flex-row sm:items-center sm:gap-3 sm:rounded-3xl sm:p-4">
+    <div className="flex flex-col items-stretch justify-between gap-2.5 rounded-2xl border border-line bg-white p-3.5 shadow-sm sm:flex-row sm:items-center sm:gap-3 sm:rounded-3xl sm:p-4">
       <div className="flex w-full flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
         <label
           htmlFor="employee-filter"
@@ -29,7 +29,7 @@ export default function EmployeeFilter({
           id="employee-filter"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="block w-full rounded-xl border-2 border-bloom bg-cream p-2.5 text-sm font-semibold text-ink-deep outline-none transition focus:border-rose sm:w-80 sm:rounded-2xl sm:text-base"
+          className="block w-full rounded-xl border border-line bg-cream/60 p-2.5 text-base font-semibold text-ink-deep outline-none transition focus:border-rose focus:ring-2 focus:ring-rose/15 sm:w-80 sm:rounded-2xl sm:text-base"
         >
           <option value={ALL_EMPLOYEES}>
             👤 พนักงานทุกคน (ตารางแยกรายคน)

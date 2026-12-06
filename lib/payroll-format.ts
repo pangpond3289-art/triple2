@@ -44,6 +44,56 @@ export function formatDateTh(dateStr: string): string {
   return `${day} ${month} ${year}`;
 }
 
+/**
+ * วันที่แบบสั้นสำหรับรายการบนมือถือ
+ * - "วันนี้" / "เมื่อวาน"
+ * - "1 ธ.ค." (ปีปัจจุบัน)
+ * - "1 ธ.ค. 68" (ปีอื่น)
+ */
+export function formatDateShortTh(
+  dateStr: string,
+  now: Date = new Date(),
+): string {
+  if (!dateStr) return "";
+
+  const parts = String(dateStr).trim().split("T")[0].split("-");
+
+  if (parts.length < 3) return dateStr;
+
+  const year = parseInt(parts[0], 10);
+  const monthIndex = parseInt(parts[1], 10) - 1;
+  const day = parseInt(parts[2], 10);
+
+  if (!Number.isFinite(year) || !Number.isFinite(day)) return dateStr;
+
+  const month = THAI_MONTHS[monthIndex];
+
+  if (!month) return dateStr;
+
+  const normalized = `${parts[0]}-${String(monthIndex + 1).padStart(
+    2,
+    "0",
+  )}-${String(day).padStart(2, "0")}`;
+
+  if (normalized === getTodayDateString(now)) return "วันนี้";
+
+  const yesterday = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() - 1,
+  );
+
+  if (normalized === getTodayDateString(yesterday)) return "เมื่อวาน";
+
+  const buddhistYear = year + 543;
+
+  if (buddhistYear === now.getFullYear() + 543) {
+    return `${day} ${month}`;
+  }
+
+  return `${day} ${month} ${String(buddhistYear).slice(-2)}`;
+}
+
 /** "5 ธ.ค. 2569 14:30" */
 export function formatDateTimeTh(date: Date = new Date()): string {
   const day = date.getDate();

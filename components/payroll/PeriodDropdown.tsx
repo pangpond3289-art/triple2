@@ -55,7 +55,7 @@ export default function PeriodDropdown({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex w-full items-center justify-between gap-1.5 rounded-xl border border-bloom/60 bg-white px-3 py-2 text-xs font-bold text-ink-deep shadow-sm transition hover:bg-lemon sm:justify-start sm:text-base"
+        className="flex w-full items-center justify-between gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-xs font-bold text-ink-deep shadow-sm transition hover:bg-cream sm:justify-start sm:text-base"
       >
         <span className="flex min-w-0 items-center gap-1.5">
           <Icon name="calendar" className="h-4 w-4 shrink-0 text-rose" />
@@ -72,14 +72,14 @@ export default function PeriodDropdown({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 max-h-80 w-72 max-w-[90vw] overflow-y-auto rounded-2xl border-2 border-bloom bg-white py-1 shadow-xl"
+          className="absolute right-0 z-50 mt-2 max-h-80 w-72 max-w-[90vw] overflow-y-auto rounded-2xl border border-line bg-white py-1 shadow-xl"
         >
-          <div className="flex items-center justify-between border-b border-bloom/50 bg-bloom/30 px-3.5 py-2 text-xs font-bold text-ink-deep">
+          <div className="flex items-center justify-between border-b border-line bg-cream px-3.5 py-2 text-xs font-bold text-ink-deep">
             <span className="flex items-center gap-1">
               <Icon name="clock" className="h-3.5 w-3.5" />
               เลือกรอบงวดค่าแรง
             </span>
-            <span className="text-[10px] font-normal text-rose-deep">
+            <span className="text-[10px] font-normal text-muted">
               (ตัดงวด 1 และ 16)
             </span>
           </div>
@@ -91,9 +91,9 @@ export default function PeriodDropdown({
               onSelect(ALL_PERIODS);
               setOpen(false);
             }}
-            className={`flex w-full items-center justify-between border-b border-gray-100 px-3.5 py-2 text-left text-sm font-bold text-ink-deep hover:bg-bloom/20 ${
+            className={`flex w-full items-center justify-between border-b border-line/70 px-3.5 py-2 text-left text-sm font-bold text-ink-deep hover:bg-cream ${
               selected === ALL_PERIODS
-                ? "bg-lemon font-extrabold text-rose-deep"
+                ? "bg-lemon/70 font-extrabold text-ink-deep"
                 : ""
             }`}
           >
@@ -101,7 +101,7 @@ export default function PeriodDropdown({
             {selected === ALL_PERIODS && (
               <Icon
                 name="check-circle"
-                className="h-4 w-4 text-emerald-600"
+                className="h-4 w-4 text-income"
               />
             )}
           </button>
@@ -119,9 +119,9 @@ export default function PeriodDropdown({
                   onSelect(key);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between border-b border-gray-50 px-3.5 py-2 text-left text-xs font-semibold text-ink-deep hover:bg-bloom/20 ${
+                className={`flex w-full items-center justify-between border-b border-line/50 px-3.5 py-2 text-left text-xs font-semibold text-ink-deep hover:bg-cream ${
                   isSelected
-                    ? "bg-lemon font-bold text-rose-deep"
+                    ? "bg-lemon/70 font-bold text-ink-deep"
                     : ""
                 }`}
               >
@@ -129,7 +129,7 @@ export default function PeriodDropdown({
                   <span className="text-xs font-bold text-ink-deep sm:text-sm">
                     {getPeriodLabel(key)}
                   </span>
-                  <span className="text-[10px] text-slate-500">
+                  <span className="text-[10px] text-muted">
                     ({getPeriodRangeText(key)})
                   </span>
                   {isCurrent && (
@@ -141,7 +141,7 @@ export default function PeriodDropdown({
                 {isSelected && (
                   <Icon
                     name="check-circle"
-                    className="ml-1 h-3.5 w-3.5 shrink-0 text-emerald-600"
+                    className="ml-1 h-3.5 w-3.5 shrink-0 text-income"
                   />
                 )}
               </button>
