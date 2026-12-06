@@ -20,6 +20,7 @@ import Toast from "@/components/payroll/Toast";
 import AdvanceHistoryModal from "@/components/payroll/modals/AdvanceHistoryModal";
 import AdvanceModal from "@/components/payroll/modals/AdvanceModal";
 import EmployeeModal from "@/components/payroll/modals/EmployeeModal";
+import EmployeeDirectoryModal from "@/components/payroll/modals/EmployeeDirectoryModal";
 import WorkLogModal from "@/components/payroll/modals/WorkLogModal";
 import type {
   ConfirmState,
@@ -151,9 +152,21 @@ export default function PayrollApp() {
   }, [isMounted, workLogs, advances]);
 
   const visibleEmployees = useMemo(() => {
-    if (currentView === ALL_EMPLOYEES) return employees;
-    return employees.filter((employee) => employee.id === currentView);
-  }, [employees, currentView]);
+    const employeeIdsWithData = new Set([
+      ...filterByPeriod(workLogs, selectedPeriod).map((log) => log.empId),
+      ...filterByPeriod(advances, selectedPeriod).map(
+        (advance) => advance.empId,
+      ),
+    ]);
+    const selectedEmployees =
+      currentView === ALL_EMPLOYEES
+        ? employees
+        : employees.filter((employee) => employee.id === currentView);
+
+    return selectedEmployees.filter((employee) =>
+      employeeIdsWithData.has(employee.id),
+    );
+  }, [advances, currentView, employees, selectedPeriod, workLogs]);
 
   const historyEmployee =
     modal.kind === "advanceHistory"
@@ -427,9 +440,12 @@ export default function PayrollApp() {
         onAddEmployee={() =>
           setModal({ kind: "employee", item: null })
         }
+        onViewEmployees={() =>
+          setModal({ kind: "employeeDirectory" })
+        }
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-3 py-4 sm:space-y-6 sm:px-4 sm:py-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-4 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
         <QuickActions
           onAddWork={() => setModal({ kind: "work", item: null })}
           onAddAdvance={() =>
@@ -469,7 +485,9 @@ export default function PayrollApp() {
           <div className="rounded-2xl border-2 border-bloom bg-white p-6 text-center text-sm font-bold text-ink-deep shadow-sm sm:rounded-3xl sm:p-8 sm:text-base">
             {employees.length === 0
               ? "ไม่พบข้อมูลพนักงานในระบบ (กรุณากด \"เพิ่มพนักงาน\" เพื่อเริ่มต้น)"
-              : "ไม่พบข้อมูลพนักงานที่เลือก"}
+              : selectedPeriod === ALL_PERIODS
+                ? "ไม่พบข้อมูลการทำงานหรือเบิกล่วงหน้า"
+                : "ไม่พบข้อมูลการทำงานหรือเบิกล่วงหน้าในงวดนี้"}
             {employees.length === 0 ? (
               <div className="mt-4 flex justify-center">
                 <button
@@ -483,7 +501,7 @@ export default function PayrollApp() {
                   เพิ่มพนักงาน
                 </button>
               </div>
-            ) : (
+            ) : currentView !== ALL_EMPLOYEES ? (
               <div className="mt-4 flex justify-center">
                 <button
                   type="button"
@@ -493,7 +511,7 @@ export default function PayrollApp() {
                   แสดงพนักงานทุกคน
                 </button>
               </div>
-            )}
+            ) : null}
           </div>
         ) : (
           <div className="space-y-6 sm:space-y-8">
@@ -538,6 +556,13 @@ export default function PayrollApp() {
           </div>
         )}
       </main>
+
+      {modal.kind === "employeeDirectory" && (
+        <EmployeeDirectoryModal
+          employees={employees}
+          onClose={closeModal}
+        />
+      )}
 
       {modal.kind === "work" && (
         <WorkLogModal

@@ -17,7 +17,7 @@ type Props = {
 
 export default function WorkLogTable({ logs, summary, onEdit }: Props) {
   return (
-    <div className="hidden overflow-x-auto rounded-2xl border-2 border-bloom/50 shadow-sm sm:block">
+    <div className="hidden overflow-x-auto rounded-2xl border-2 border-bloom/70 bg-white shadow-[0_5px_16px_rgba(163,34,57,0.07)] md:block">
       <table className="w-full min-w-[700px] table-fixed border-collapse text-left">
         <thead>
           <tr className="bg-bloom text-sm text-ink-deep">

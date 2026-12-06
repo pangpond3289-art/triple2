@@ -34,8 +34,8 @@ export default function EmployeeCard({
   const displayName = employee.nickname || employee.name;
 
   return (
-    <div className="space-y-4 overflow-hidden rounded-2xl border-[3px] border-rose bg-white p-4 shadow-md ring-1 ring-rose/30 sm:space-y-5 sm:rounded-3xl sm:p-6">
-      <div className="flex flex-col gap-3 border-b-2 border-rose/40 pb-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-3.5 overflow-hidden rounded-2xl border-[3px] border-rose bg-white p-3.5 shadow-[0_8px_24px_rgba(163,34,57,0.10)] ring-1 ring-rose/20 sm:space-y-5 sm:rounded-3xl sm:p-6">
+      <div className="flex flex-col gap-2.5 border-b-2 border-rose/40 pb-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-2.5 sm:flex-1 sm:gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-bloom text-ink-deep shadow-sm sm:h-12 sm:w-12">
             <Icon name="user" className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -81,11 +81,7 @@ export default function EmployeeCard({
       </div>
 
       <div className="space-y-3">
-        {logs.length === 0 ? (
-          <div className="rounded-2xl border border-bloom/30 bg-cream p-5 text-center text-xs font-medium text-rose-deep sm:p-6 sm:text-sm">
-            ยังไม่มีข้อมูลการทำงานในงวดนี้
-          </div>
-        ) : (
+        {logs.length > 0 && (
           <>
             <WorkLogMobileList logs={logs} onEdit={onEditWork} />
             <WorkLogTable
@@ -98,9 +94,9 @@ export default function EmployeeCard({
       </div>
 
       {/* สรุปสำหรับมือถือ: รวมทั้งงวด / เบิก / ต้องจ่าย */}
-      <div className="sm:hidden">
-        <div className="grid grid-cols-[0.95fr_1.2fr_1.05fr] items-stretch gap-1 rounded-2xl border border-bloom bg-cream p-1">
-          <div className="min-w-0 px-1 py-2">
+      <div className="md:hidden">
+        <div className="grid grid-cols-3 items-stretch gap-1.5 rounded-2xl border border-bloom bg-cream p-1.5">
+          <div className="min-w-0 px-2 py-2">
             <span className="block text-[10px] font-semibold leading-snug text-muted">
               รวมทั้งงวด
             </span>
@@ -112,7 +108,7 @@ export default function EmployeeCard({
           <button
             type="button"
             onClick={onOpenAdvanceHistory}
-            className="min-w-0 rounded-xl px-1 py-2 text-left transition active:bg-white"
+            className="min-w-0 rounded-xl px-2 py-2 text-left transition active:bg-white"
             aria-label="ดูประวัติเบิกเงินล่วงหน้า"
           >
             <span className="flex items-center gap-0.5 text-[10px] font-semibold leading-snug text-muted">
@@ -127,7 +123,7 @@ export default function EmployeeCard({
             </span>
           </button>
 
-          <div className="min-w-0 rounded-xl bg-lemon px-1.5 py-2 text-right">
+          <div className="min-w-0 rounded-xl bg-lemon px-2 py-2 text-center">
             <span className="block text-[10px] font-bold leading-snug text-ink-deep">
               ต้องจ่าย
             </span>
@@ -139,7 +135,7 @@ export default function EmployeeCard({
       </div>
 
       {/* สรุปสำหรับเดสก์ท็อป */}
-      <div className="hidden gap-2.5 pt-1 sm:grid sm:grid-cols-3 sm:gap-3 sm:pt-2">
+      <div className="hidden gap-2.5 pt-1 md:grid md:grid-cols-3 md:gap-3 md:pt-2">
         <button
           type="button"
           onClick={onOpenAdvanceHistory}

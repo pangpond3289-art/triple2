@@ -15,6 +15,7 @@ export type ToastMessage = {
 
 export type ModalState =
   | { kind: "none" }
+  | { kind: "employeeDirectory" }
   | { kind: "work"; item: WorkLogRow | null }
   | { kind: "advance"; item: AdvanceRow | null }
   | { kind: "employee"; item: EmployeeRow | null }

@@ -12,14 +12,14 @@ export default function QuickActions({
   onAddAdvance,
 }: Props) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+    <div className="grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-3">
       <button
         type="button"
         onClick={onAddWork}
-        className="group flex items-center justify-between rounded-2xl border-2 border-white bg-lemon p-4 text-left text-ink-deep shadow-sm transition hover:bg-lemon-deep hover:shadow active:scale-[0.99] sm:col-span-2 sm:rounded-3xl sm:p-5"
+        className="group flex items-center justify-between rounded-2xl border-2 border-white/90 bg-lemon p-3.5 text-left text-ink-deep shadow-[0_5px_14px_rgba(163,34,57,0.08)] transition hover:bg-lemon-deep hover:shadow-md active:scale-[0.99] lg:col-span-2 sm:rounded-3xl sm:p-5"
       >
         <div className="flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#d48806] shadow-sm transition group-hover:scale-110 sm:h-14 sm:w-14">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-rose-deep shadow-sm transition group-hover:scale-105 sm:h-14 sm:w-14">
             <Icon
               name="plus-circle"
               className="h-6 w-6 sm:h-7 sm:w-7"
@@ -29,7 +29,7 @@ export default function QuickActions({
             <h2 className="text-lg font-extrabold text-ink-deep sm:text-2xl">
               บันทึกงาน / OT
             </h2>
-            <p className="text-xs font-normal text-rose-deep sm:hidden">
+            <p className="text-xs font-normal text-rose-deep lg:hidden">
               ลงเวลาทำงานประจำวัน
             </p>
           </div>
@@ -57,7 +57,7 @@ export default function QuickActions({
         </div>
         <Icon
           name="chevron-right"
-          className="h-4 w-4 text-ink-deep/70 sm:hidden"
+          className="h-4 w-4 text-ink-deep/70 lg:hidden"
         />
       </button>
     </div>

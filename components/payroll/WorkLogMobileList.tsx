@@ -2,10 +2,7 @@
 
 import { Icon } from "@/components/payroll/icons";
 import { round2 } from "@/lib/payroll-calc";
-import {
-  formatCurrency,
-  formatDateShortTh,
-} from "@/lib/payroll-format";
+import { formatCurrency, formatDateTh } from "@/lib/payroll-format";
 import type { WorkLogRow } from "@/lib/payroll-types";
 
 type Props = {
@@ -36,7 +33,7 @@ function getOtLabel(log: WorkLogRow): string {
 
 export default function WorkLogMobileList({ logs, onEdit }: Props) {
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white sm:hidden">
+    <div className="divide-y divide-line/80 overflow-hidden rounded-2xl border-2 border-bloom/60 bg-white md:hidden">
       {logs.map((log) => {
         const dayTotal = round2(log.normalAmount + log.otAmount);
         const otLabel = getOtLabel(log);
@@ -49,8 +46,8 @@ export default function WorkLogMobileList({ logs, onEdit }: Props) {
             aria-label={`แก้ไขรายการวันที่ ${log.date}`}
             className="flex w-full items-center gap-x-2 px-3.5 py-3 text-left transition active:bg-cream"
           >
-            <span className="w-16 shrink-0 text-xs font-extrabold leading-snug text-ink-deep">
-              {formatDateShortTh(log.date)}
+            <span className="w-20 shrink-0 text-xs font-extrabold leading-snug text-ink-deep">
+              {formatDateTh(log.date)}
             </span>
 
             <span className="min-w-0 flex-1">

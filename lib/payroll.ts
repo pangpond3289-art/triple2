@@ -1,4 +1,7 @@
-import type { ResultSetHeader, RowDataPacket } from "mysql2";
+import type {
+  ResultSetHeader,
+  RowDataPacket,
+} from "mysql2/promise";
 
 import { ApiError } from "@/lib/api/http";
 import { newId } from "@/lib/api/ids";
