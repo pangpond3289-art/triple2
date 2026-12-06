@@ -298,13 +298,68 @@ vercel --prod
 ### ตรวจสอบหลัง deploy
 
 - เปิด `https://<project>.vercel.app` แล้วเพิ่ม/แก้ข้อมูลทดสอบ 1 รายการ
-- เปิด `https://<project>.vercel.app/api/payroll` ต้องได้ JSON `{ success: true, data: ... }`
+- เปิด `https://<project>.vercel.app/api/payroll` ต้องได้ JSON
+  `{ "employees": [...], "workLogs": [...], "advances": [...] }`
 - ถ้าได้ `503` ให้ตรวจ `DB_HOST`, `DB_PORT`, `DB_SSL` และ Public Networking ของ DB
+
+### 5) สำรองข้อมูลอัตโนมัติ (Vercel Cron + Blob)
+
+โปรเจกต์นี้มี backup อัตโนมัติของฐานข้อมูล TiDB เพิ่มจาก native backup:
+
+- **เวลา:** ทุกวัน 19:00 UTC = **02:00 น. เวลาไทย** (`vercel.json` → `crons`)
+- **ปลายทาง:** Vercel Blob store `triple2-backups` (private, region `sin1`)
+- **รูปแบบ:** ไฟล์ SQL (schema + ข้อมูล 3 ตาราง) `backups/triple2-<timestamp>.sql`
+- **เก็บย้อนหลัง:** 90 วัน (Vercel Blob ลบให้อัตโนมัติด้วย `ttlDays`)
+- **ความปลอดภัย:** route ต้องมี `Authorization: Bearer <CRON_SECRET>`; Blob เป็น private
+
+ตัวแปรที่ใช้:
+
+```bash
+CRON_SECRET=...              # ตั้งใน Vercel Production แล้ว
+BLOB_READ_WRITE_TOKEN=...    # Vercel CLI เพิ่มให้เมื่อเชื่อม Blob store
+```
+
+ทดสอบเรียก backup เอง (ไม่ต้องรอ cron):
+
+```bash
+curl -H "Authorization: Bearer <CRON_SECRET>" \
+  https://triple2.vercel.app/api/cron/backup
+```
+
+ผลลัพธ์ที่ดี:
+
+```json
+{ "success": true, "filename": "backups/triple2-....sql", "bytes": 12345,
+  "counts": { "employees": 6, "work_logs": 13, "advances": 7 } }
+```
+
+ดูรายการ/ดาวน์โหลด backup:
+
+- Vercel Dashboard → Project `triple2` → **Storage** → `triple2-backups`
+- หรือ CLI: `vercel blob list` แล้ว `vercel blob get backups/<file>.sql`
+
+วิธี restore:
+
+1. ดาวน์โหลดไฟล์ `.sql` จาก Blob
+2. สร้างฐานข้อมูลใหม่ (เช่น `triple2_restore`) — **อย่า import ทับฐานข้อมูลจริง**
+3. import ด้วย MySQL client ที่รองรับ TLS:
+
+```bash
+mysql --ssl-mode=REQUIRED -h <HOST> -P 4000 -u <USER> -p \
+  triple2_restore < triple2-....sql
+```
+
+4. ตรวจจำนวนแถวให้ตรงกับตอน backup แล้วจึงสลับ `DB_NAME` มาใช้ฐานข้อมูลที่ restore
+
+> **TiDB native backup:** Starter (free) มี automatic backup วันละครั้ง แต่เก็บเพียง **1 วัน**
+> ถ้าต้องการเก็บ 30 วัน ให้ตั้ง spending limit > 0 ใน TiDB Console → Data → Backup
+> (อาจมีค่าใช้จ่ายเพิ่มเติม) — backup ผ่าน Vercel Blob ข้างต้นเก็บได้ 90 วันและอยู่คนละที่กับ TiDB
 
 ### ข้อควรระวัง
 
 - `.env.local` ถูก `.gitignore` ไว้ ไม่ถูก push ขึ้น GitHub — ต้องตั้ง env บน Vercel แยก
 - รหัสผ่านที่มีอักขระพิเศษ (`@`, `#`, `:`) ควรใส่ใน Dashboard หรือ `vercel env add` แบบ interactive
-- Free tier มักไม่มี backup อัตโนมัติ ควร export ข้อมูลเป็นระยะ
+- ไฟล์ backup มีเลขบัตรประชาชน/ค่าแรง ต้องเก็บเป็น private และห้ามแชร์
+- TiDB free tier มี native backup 1 วัน; โปรเจกต์นี้เพิ่ม backup 90 วันผ่าน Vercel Blob
 - หลังเปลี่ยน schema ต้องรัน migration กับฐานข้อมูล cloud ด้วย ไม่ใช่แค่เครื่อง local
 
